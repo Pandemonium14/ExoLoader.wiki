@@ -1,7 +1,7 @@
 Welcome to the ExoCharacterLoader wiki!
 This is where you'll hopefully be able to find everything you need to use the character loader (name will change)
 
-## Features ## 
+# Features #
 
 This aims to make adding characters, cards, backgrounds, and other things to IWATE easy and to allow making any content without touching any code (other than exoscript).
 
