@@ -13,6 +13,14 @@ This is the most important step. The data file contains all the information the 
 * A `NAME` entry. This is your character's complete name, e.g. Marzipan, Nomination, Recalcitrance.
 * A `NICKNAME` entry. This is by what your character's is usually refered by, e.g. Marz, Nomi-Nomi, Cal.
 * A `GENDER` entry. M for male, F for female, X for non-binary.
+* A `LOVE` entry (TRUE or FALSE). This decides whether or not your character has friendship/love/heart points or not.
+* An `AGE10` entry (number). This is your character's age at the very start of the game, when Sol is 10.
+* A `BIRTHDAY` entry. This should be written like this: `[season]-[number]` with season being `quiet|pollen|dust|wet`. I'm not sure about how to make it Glow season (will update).
+* A `DIALOGUECOLOR` entry. The hexadecimal value of the color your character's dialogue will have during stories. Color picker [here](https://g.co/kgs/5e8rZRf).
+* A `DEFAULTBG` entry. The ID of the background your character's story take place in. Check out Backgrounds.tsv file to look up the IDs.
+* A `BASICS` entry. This is the beggining of the description, that players will see from the moment they met your character.
+* A `MORE` entry. The rest of the description, which can be unlocked by the player through events with your character.
+* An `ENHANCEMENT` entry. How your character's augment is called.
 
 # Adding Sprites #
 
