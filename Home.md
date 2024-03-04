@@ -10,7 +10,7 @@ I am planning to add backgrounds, achievements, vanilla story modifications and 
 
 # Installation #
 
-Link here
+Installation guide [here](https://github.com/Pandemonium14/ExoCharacterLoader/wiki/Installation).
 
 # Making the content #
 
