@@ -37,6 +37,8 @@ Will include a base data file to start from.
 
 The data file can be named anything, but it must be a .json file, in the Characters folder.
 
+When this is done, launching the game should properly add the character to the characters page, but of course, it won't do anything without also adding content for them. (If OnMap is true, you'll require map sprites to be able to load or start a game, which is covered in the Adding Sprites part)
+
 # Adding Sprites #
 
 # Adding stories #
