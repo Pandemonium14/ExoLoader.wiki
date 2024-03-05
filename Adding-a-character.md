@@ -21,6 +21,7 @@ This is the most important step. The data file contains all the information the 
 * A `BASICS` entry. This is the beggining of the description, that players will see from the moment they met your character.
 * A `MORE` entry. The rest of the description, which can be unlocked by the player through events with your character.
 * An `ENHANCEMENT` entry. How your character's augment is called.
+* A collection of `FILLBAR` entries. This is the various "stats" your character will have on their page. The text is the name of each end of those slider bars, and the numbers are how far left or right is (0-10 is left-right).
 
 # Adding Sprites #
 
