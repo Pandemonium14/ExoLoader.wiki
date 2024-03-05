@@ -23,6 +23,18 @@ This is the most important step. The data file contains all the information the 
 * An `ENHANCEMENT` entry. How your character's augment is called.
 * A collection of `FILLBAR` entries. This is the various "stats" your character will have on their page. The text is the name of each end of those slider bars, and the numbers are how far left or right is (0-10 is left-right).
 
+The data files also contains information the game doesn't completely needs, but that the mod uses for its other features.
+
+* `Likes` and `Dislikes`. Lists of collectible IDs that inform what the character likes and dislikes as gifts. Check out the `ExocolonistCards - Cards.tsv` file to figure out the IDs.
+* An `OnMap` entry (TRUE or FALSE). This is whether or not the character should get added as a map spot in the colony. If FALSE, you don't need any other entry related to the map spots.
+* An `HelioOnly` entry (TRUE or FALSE). If TRUE, the character only appears after the Helio lands, and doesn't need a `StratoMapSpot` or `DestroyedMapSpot` entry.
+* Up to three MapSpot entries, deciding XYZ coordinates of the character's map spot in the colony (y isn't really relevant, it is snapped to the floor automatically). `StratoMapSpot` is for the first part of the game (age 10-14). `DestroyedMapSpot` is for quiet 15, when the colony is destroyed. `HelioMapSpot` is for after the Helio lands.
+* A SpriteSize entry, which decides how tall your character's sprite will be during stories. This will determine how tall they are compared to the rest of the cast. With 20, they'll be about the size of Sym.
+* An `Ages` entry. (Subject to change, will update later)
+* A `Skeleton` entry. (Subject to change too).
+
+Will include a base data file to start from.
+
 # Adding Sprites #
 
 # Adding stories #
