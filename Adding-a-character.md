@@ -35,6 +35,8 @@ The data files also contains information the game doesn't completely needs, but 
 
 Will include a base data file to start from.
 
+The data file can be named anything, but it must be a .json file, in the Characters folder.
+
 # Adding Sprites #
 
 # Adding stories #
