@@ -1,6 +1,6 @@
 # Getting started # 
 
-**THIS PART ISN'T CURRENT INFORMATION**
+**THIS PART ISN'T CURRENT INFORMATION, TTHE FILES ARE CURRENTLY ORGANIZED DIFFERENLY**
 
 Like any content, characters are added by first adding a folder in the `Exocolonist/CustomContent` folder. It can be named anything and will also contain any other content that will come with your character, like the sprites or the story file. 
 
