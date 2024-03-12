@@ -52,3 +52,5 @@ If your character is one the map, you'll need images for their map spot. They're
 # Adding stories #
 
 Stories are added independently from characters. Just create a `Stories` folder in you content folder (`CustomContent/TemplateContent` in our example), and put your .exo files in it. All .exo files in this file will be read, parsed and added automatically.
+
+**Important**: to work properly if on the map, your character MUST have at least one high priority story, one regular priority story, and one low priority story. 
