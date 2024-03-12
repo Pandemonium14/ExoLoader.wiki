@@ -31,7 +31,9 @@ The data files also contains information the game doesn't completely needs, but 
 * An `Ages` entry. (Subject to change, will update later)
 * A `Skeleton` entry. (Subject to change too).
 
-Will include a base data file to start from.
+Here is Template's data.json. Use it to fill out your character's info. Be careful to keep all brackets, commas and quotation marks!
+
+[data.json](https://github.com/Pandemonium14/ExoLoader/files/14576403/data.json)
 
 The data file can be named anything, but it must be a .json file, in the character's folder. In our example, it'll be in `CustomContent/TemplateContent/Characters/Template`.
 
