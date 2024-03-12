@@ -2,7 +2,7 @@
 
 Like any content, characters are added by first adding a folder in the `Exocolonist/CustomContent` folder. It can be named anything and will also contain any other content that will come with your character, like the sprites or the story file. 
 
-Let's pretend we're making a character named Template. To get started, I create a folder called Template in the CustomContent folder. I create a folder named `Characters` inside that folder. The folder structure is like this: `Exocolonist/CustomContent/Template/Characters`. The next step is to add a data file in it.
+Let's pretend we're making a character named Template. To get started, I create a folder called TemplateContent in the CustomContent folder. I create a folder named `Characters` inside that folder. You can add any number of characters from this folder, by creating *their own* folder. The folder structure is like this: `Exocolonist/CustomContent/TemplateContent/Characters/Template`. The next step is to add a data file in it.
 
 # Creating the data file #
 
@@ -33,10 +33,20 @@ The data files also contains information the game doesn't completely needs, but 
 
 Will include a base data file to start from.
 
-The data file can be named anything, but it must be a .json file, in the Characters folder.
+The data file can be named anything, but it must be a .json file, in the character's folder. In our example, it'll be in `CustomContent/TemplateContent/Characters/Template`.
 
-When this is done, launching the game should properly add the character to the characters page, but of course, it won't do anything without also adding content for them. (If OnMap is true, you'll require map sprites to be able to load or start a game, which is covered in the Adding Sprites part)
+When this is done, launching the game should properly add the character to the characters page, but of course, it won't do anything without also adding content for them, and they won't be visible anywhere, except as an unknown character in the character list. (If OnMap is true, you'll require map sprites to be able to load or start a game, which is covered in the Adding Sprites part)
 
 # Adding Sprites #
 
+Then, you can add sprites for your character. This is done by creating a `Sprites` folder in the same folder as your data file, and putting images in them.
+
+How the mod will use the images is entirely determined by their names.
+
+For story sprites, the kind that get shown during events, the naming scheme is as follows: `[characterID][art stage]_[expression]`. The ID is the one you used in the data file. The art stage is a number from one to three (early teen), with 1 being for years one to three (mid-teen), 2 for years four to six, and 3 for seven to nine (late-teen). Only stages two and three are 'eeded for helio-only characters. The expression can be anything, and you'll be able to use them in stories by using `~set left = [characterID]_[expression]`. **Important**: you MUST include a `normal` expression to act as the default sprite.
+
+For portraits, the naming scheme is `[characterID]_portrait_[art stage].
+
 # Adding stories #
+
+Stories are added independently from characters. Just create a `Stories` folder in you content folder (`CustomContent/TemplateContent` in our example), and put your .exo files in it. All .exo files in this file will be read, parsed and added automatically.
