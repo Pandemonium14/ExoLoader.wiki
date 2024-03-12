@@ -45,7 +45,7 @@ How the mod will use the images is entirely determined by their names.
 
 For story sprites, the kind that get shown during events, the naming scheme is as follows: `[characterID][art stage]_[expression].png`. The ID is the one you used in the data file. The art stage is a number from one to three (early teen), with 1 being for years one to three (mid-teen), 2 for years four to six, and 3 for seven to nine (late-teen). Only stages two and three are 'eeded for helio-only characters. The expression can be anything, and you'll be able to use them in stories by using `~set left = [characterID]_[expression]`. **Important**: you MUST include a `normal` expression to act as the default sprite.
 
-For portraits, the naming scheme is `[characterID]_portrait_[art stage].png`.
+For portraits, the naming scheme is `portrait_[characterID]_[art stage].png`.
 
 If your character is one the map, you'll need images for their map spot. They're 280x500 PNG files. The mod currently only supports still images at map spots. The naming scheme is `[CharacterID]_model_[art stage]`.
 
