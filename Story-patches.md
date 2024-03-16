@@ -8,7 +8,7 @@ Then, any text file in this folder will be parsed as a patch file. Each file can
 
 A patch has a header, and a body.
 
-The header declares the type of patch it is, the event it's looking to patch, and indications on where the patch should be injected. The header looks like this : `@patchType(eventId|[location arguments)`
+The header declares the type of patch it is, the event it's looking to patch, and indications on where the patch should be injected. The header looks like this : `@patchType|eventId|[location arguments]`
 
 The body should be located just under the header, is opened by a line containing only a `{`, and closed by a line containing only a `}`. It contains the lines that will be written into the story file when patching.
 
@@ -16,7 +16,7 @@ The body should be located just under the header, is opened by a line containing
 Insert patches insert lines just before the specified line. It doesn't modify any existing line.
 
 The header of an insert patch should look like this :
-`@insert([eventID]|[location key]|[location index])`
+`@insert|[eventID]|[location key]|[location index]`
 
 EventID is the ID of the event you want to patch.
 The Location key is how the target line starts (you can put the whole line in, if you want, but in the case of lines with lots of text, just the first sentence should be enough). (Reminder, the patch will insert what's in the body just **before** this line)
@@ -24,7 +24,7 @@ The location index is there in case you can't make the key specific enough. For 
 
 Example:
 ```
-@insert(nomiIntro|>continue|1)
+@insert|nomiIntro|>continue|1
 {
 
 -
@@ -41,7 +41,7 @@ This inserts the lines in the body (between the two curly brackets) just before 
 Replace patches completely replace the specified lines with the lines from the body.
 
 A replace patch's header should be like this :
-`@replace([eventID]|[starting location key]|[end location key]|[start location index]|[end location index])`
+`@replace|[eventID]|[starting location key]|[end location key]|[start location index]|[end location index]`
 
 EventID is, predictably, the ID of the event you want to patch.
 
@@ -53,7 +53,7 @@ If you want to replace one single line, leave the end location key empty.
 
 Example:
 ```
-@replace(nomiIntro|~set left = nomi_sad||0|0)
+@replace|nomiIntro|~set left = nomi_sad||0|0
 {
 ~set left = nomi_happy
 }
@@ -63,7 +63,7 @@ This replaces the first time that Nomi is set to sad in their intro event with s
 
 
 ```
-@replace(nomiIntro|~set left = nomi_sad|>continue|0|0)
+@replace|nomiIntro|~set left = nomi_sad|>continue|0|0
 {
 You know, what you said there would have made me sad. But someone patched that out somehow. Lucky you! Imagine making me sad.
 
