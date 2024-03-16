@@ -72,3 +72,10 @@ You know, what you said there would have made me sad. But someone patched that o
 ```
 This replaces all the lines between the first time Nomi is set to sad and the first line after that has `>continue`.
 Here the `>continue` is put back by the patch, it's just used as a marker to know when to end it.
+
+# Debugging tidbits #
+It can be annoying to debug stories that get patched, since you're not immediately seeing the end result. Here are a few tips:
+
+The patch process creates whole new story files with the patches applied. To look at what your patch did, launch the game once, then look in `CustomContent/common/PatchedStories`. You'll find all of the generated files there, and you'll be able to find the result of your patch.
+
+Normally, editing either a story file or a patch file regenerates the patched story files. IF that doesn't happen for some reason, deleting chara_anemone_patched.exo will force the generation of all the patched story files from scratch.
