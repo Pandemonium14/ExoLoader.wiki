@@ -35,4 +35,40 @@ They seem happy about this.
 
 }
 ```
-This inserts the lines in the body (between the two curly brackets) just before the second (because of the 1) instance of `>continue` in the event called nomiIntro.
+This inserts the lines in the body (between the two curly brackets) just before the second (because of the 1) instance of `>continue` in the event called nomiIntro. (Don't look at what it would even do, I wrote this without even looking at the event)
+
+# Replace patches #
+Replace patches completely replace the specified lines with the lines from the body.
+
+A replace patch's header should be like this :
+`@replace([eventID]|[starting location key]|[end location key]|[start location index]|[end location index])`
+
+EventID is, predictably, the ID of the event you want to patch.
+
+The starting location key is how the first line you want to replace starts. The start location index is similar to the insert patch location index.
+
+The end location key is how the last line you want to replace starts. The end location index is how many lines that start with the end key the patcher should let pass after the start location before actually stopping.
+
+If you want to replace one single line, leave the end location key empty.
+
+Example:
+```
+@replace(nomiIntro|~set left = nomi_sad||0|0)
+{
+~set left = nomi_happy
+}
+```
+This replaces the first time that Nomi is set to sad in their intro event with setting them to happy. Notice the double | that leaves the end key empty: this replaces a single line
+
+
+
+```
+@replace(nomiIntro|~set left = nomi_sad|>continue|0|0)
+{
+You know, what you said there would have made me sad. But someone patched that out somehow. Lucky you! Imagine making me sad.
+
+>continue
+}
+```
+This replaces all the lines between the first time Nomi is set to sad and the first line after that has `>continue`.
+Here the `>continue` is put back by the patch, it's just used as a marker to know when to end it.
