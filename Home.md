@@ -1,5 +1,5 @@
-Welcome to the ExoCharacterLoader wiki!
-This is where you'll hopefully be able to find everything you need to use the character loader (name will change)
+Welcome to the ExoLoader wiki!
+This is where you'll hopefully be able to find everything you need to use the ExoLoader
 
 # Features #
 
