@@ -78,4 +78,4 @@ It can be annoying to debug stories that get patched, since you're not immediate
 
 The patch process creates whole new story files with the patches applied. To look at what your patch did, launch the game once, then look in `CustomContent/common/PatchedStories`. You'll find all of the generated files there, and you'll be able to find the result of your patch.
 
-Normally, editing either a story file or a patch file regenerates the patched story files. IF that doesn't happen for some reason, deleting _patched_chara_anemone.exo will force the generation of all the patched story files from scratch.
+Normally, editing either a story file or a patch file regenerates the patched story files. IF that doesn't happen for some reason, deleting `_patched_chara_anemone.exo` will force the generation of all the patched story files from scratch.
