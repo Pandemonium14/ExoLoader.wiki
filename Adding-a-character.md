@@ -30,6 +30,7 @@ The data files also contains information the game doesn't completely needs, but 
 * A SpriteSize entry, which decides how tall your character's sprite will be during stories. This will determine how tall they are compared to the rest of the cast. With 20, they'll be about the size of Sym.
 * An `Ages` entry. (Subject to change, will update later)
 * A `Skeleton` entry. (Subject to change too).
+* A `Jobs` entry. This indicates what jobs will increase friendship with your character. Check out the jobs data file to know what the IDs are.
 
 Here is Template's data.json. Use it to fill out your character's info. Be careful to keep all brackets, commas and quotation marks!
 
