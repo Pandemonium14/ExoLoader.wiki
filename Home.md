@@ -9,7 +9,7 @@ Current features include adding new characters, with their model on the map (or 
 
 # Installation
 
-[Installation guide](../Installation).
+[Installation guide](../wiki/Installation).
 
 # Making the content
 
