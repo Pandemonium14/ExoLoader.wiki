@@ -1,0 +1,84 @@
+# Adding Custom Game Endings
+
+Like with other content, endings are added by creating a folder in your own content folder, folder should be called `Endings`.
+
+# Creating the data file
+
+Each ending is defined in a separte JSON file.
+
+## Mandatory Entries
+
+* An `ID` entry. This will be used to identify your ending internally. It cannot contain special characters and should be unique. **Note:** IDs starting with "special_" are treated as special endings with different behavior, more on this later.
+* A `Name` entry. This is the display name of your ending that players will see.
+* A `Preamble` entry. This is the introductory text that appears when the ending triggers. For normal endings, this is typically "You reached your 20th birthday..." but can be customized for your ending.
+
+## Optional Entries
+
+* A `Location` entry. Boosts the chances of the ending being triggered if player has "second in command" for that location, like "Second Engineer" for engineering.
+* A `Character` entry. If your ending is associated with a specific character, put their ID here. (Need more research on how this works, currently is used in "Governor" ending with `marz` value and "Astronaut" ending with `!vace` value.)
+* A `RequiredJobs` entry. An array of primary job IDs that are used to calculate whether the player qualifies for this ending and to score compared with other job endings.
+* A `OtherJobs` entry. An array of additional job IDs that contribute to this ending.
+* A `RequiredMemories` entry. An array of memory IDs that the player must have to unlock this ending. You can use "!" prefix to require that a memory is NOT present.
+* A `Skills` entry. An array of skill IDs that are relevant to this ending (base game only has maximum of 1 skill per job ending).
+* A `Background` entry. The background image ID to use for this ending. If it's a custom image, it should be in the `Backgrounds` folder of your content folder.
+
+# Examples #
+
+## Fully Custom Ending
+
+Here's an example of a completely new ending:
+
+```json
+{
+    "ID" : "templateEnding",
+    "Name" : "Template's Ending",
+    "Preamble" : "Yay! Template! (In normal endings, this is 'You reached your 20th birthday...')",
+    "Location" : "quarters",
+    "RequiredJobs": ["visitTemplate"],
+    "OtherJobs": [],
+    "RequiredMemories":[],
+    "Skills": [],
+    "Background" : "ending_orangeGlow"
+}
+```
+
+## Modified Existing Ending
+
+Currently modifying existing endings is not supported, but it is a planned feature.
+
+# Special Endings
+
+Endings with IDs starting with "special_" are treated differently by the game engine and have special behavior. You can call those whenever you want like this `~call endGame(endingName)`, for the call you can omit the `special_` prefix. Special endings will not show the endings for other characters.
+
+# Background Images
+If your ending is a job ending, you need to add three background images (one for each in-game gender), but omit gender flags in the `Background` entry of JSON. So if you have `background_ending_template`, you should have the following images in your `Backgrounds` folder:
+- `background_ending_template_m`
+- `background_ending_template_f`
+- `background_ending_template_nb`
+
+If your ending is a special ending, you only need one background image.
+
+# Story
+
+When creating new endings, you'd need to [add a story](../wiki/Adding-stories) that is displayed during the ending. This is optional, but otherwise may be confusing, especially with special endings.
+
+Story name should be `ending_` + `ID` of your custom ending.
+
+Example of a regular (job) ending:
+
+```exoscript
+=== ending_templateEnding ==============================================
+	This is regular template ending. You did it!
+
+	Character endings will be shown after this story!
+
+	Below will be the button "But what about..."
+```
+
+Example of a special ending:
+```exoscript
+=== ending_special_templateEnding2 ==============================================
+	This is special template ending. You did it!
+
+	No character endings will be shown afterwards.
+```
