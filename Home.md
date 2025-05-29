@@ -9,14 +9,14 @@ Current features include adding new characters, with their model on the map (or 
 
 # Installation
 
-[Installation guide](Installation.md).
+[Installation guide](../Installation).
 
 # Making the content
 
-- [Adding a character](Adding-a-character.md)
-- [Adding cards](Adding-cards.md)
-- [Adding jobs](Adding-jobs.md)
-- [Adding stories](Adding-stories.md)
-- [Modifying existing story events](Story-patches.md)
-- [Adding backgrounds](Adding-backgrounds.md)
-- [Adding endings](Adding-endings.md)
+- [Adding a character](../Adding-a-character)
+- [Adding cards](../Adding-cards)
+- [Adding jobs](../Adding-jobs)
+- [Adding stories](../Adding-stories)
+- [Modifying existing story events](../Story-patches)
+- [Adding backgrounds](A../dding-backgrounds)
+- [Adding endings](../Adding-endings)
