@@ -13,10 +13,10 @@ Current features include adding new characters, with their model on the map (or 
 
 # Making the content
 
-- [Adding a character](../Adding-a-character)
-- [Adding cards](../Adding-cards)
-- [Adding jobs](../Adding-jobs)
-- [Adding stories](../Adding-stories)
-- [Modifying existing story events](../Story-patches)
-- [Adding backgrounds](A../dding-backgrounds)
-- [Adding endings](../Adding-endings)
+- [Adding a character](../wiki/Adding-a-character)
+- [Adding cards](../wiki/Adding-cards)
+- [Adding jobs](../wiki/Adding-jobs)
+- [Adding stories](../wiki/Adding-stories)
+- [Modifying existing story events](../wiki/Story-patches)
+- [Adding backgrounds](../wiki/Adding-backgrounds)
+- [Adding endings](../wiki/Adding-endings)
