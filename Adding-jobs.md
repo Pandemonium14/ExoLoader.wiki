@@ -1,5 +1,3 @@
-# Adding Custom Jobs
-
 Like with other content, create a folder named `Jobs` inside your content folder. The folder structure should be like: `Exocolonist/CustomContent/YourFolderName/Jobs`. Each job should have its own .json file in this folder.
 
 # Creating the data file
