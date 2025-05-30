@@ -20,7 +20,6 @@ Each ending is defined in a separte JSON file.
 * A `OtherJobs` entry. An array of additional job IDs that contribute to this ending.
 * A `RequiredMemories` entry. An array of memory IDs that the player must have to unlock this ending. You can use "!" prefix to require that a memory is NOT present.
 * A `Skills` entry. An array of skill IDs that are relevant to this ending (base game only has maximum of 1 skill per job ending).
-* A `Background` entry. The background image ID to use for this ending. If it's a custom image, it should be in the `Backgrounds` folder of your content folder.
 
 # Examples #
 
@@ -31,14 +30,27 @@ Here's an example of a completely new ending:
 ```json
 {
     "ID" : "templateEnding",
-    "Name" : "Template's Ending",
+    "Name" : "Template Job Ending",
     "Preamble" : "Yay! Template! (In normal endings, this is 'You reached your 20th birthday...')",
     "Location" : "quarters",
     "RequiredJobs": ["visitTemplate"],
     "OtherJobs": [],
     "RequiredMemories":[],
-    "Skills": [],
-    "Background" : "ending_orangeGlow"
+    "Skills": []
+}
+```
+
+Special ending:
+```json
+{
+    "ID" : "special_templateEnding",
+    "Name" : "Template's Ending",
+    "Preamble" : "Template!",
+    "Location" : "",
+    "RequiredJobs": [],
+    "OtherJobs": [],
+    "RequiredMemories":[],
+    "Skills": []
 }
 ```
 
@@ -51,12 +63,12 @@ Currently modifying existing endings is not supported, but it is a planned featu
 Endings with IDs starting with "special_" are treated differently by the game engine and have special behavior. You can call those whenever you want like this `~call endGame(endingName)`, for the call you can omit the `special_` prefix. Special endings will not show the endings for other characters.
 
 # Background Images
-If your ending is a job ending, you need to add three background images (one for each in-game gender), but omit gender flags in the `Background` entry of JSON. So if you have `background_ending_template`, you should have the following images in your `Backgrounds` folder:
-- `background_ending_template_f`
-- `background_ending_template_m`
-- `background_ending_template_nb`
+If your ending is a job ending, you need to add three background images to `Backgrounds` folder - one for each in-game gender. The naming of pictures should be next:
+- `ending_` + endingID + `_f.png` for feminine Sol/PC (for example, `ending_templateEnding_f.png`)
+- `ending_` + endingID + `_m.png` for masculine Sol/PC
+- `ending_` + endingID + `_nb.png` for androgynous Sol/PC
 
-If your ending is a special ending, you only need one background image.
+For special endings you need only one background image with the name "`ending_` + endingID + `.png`". For example, for our special ending from above, the picture would be named `ending_special_templateEnding.png`
 
 # Story
 
@@ -77,7 +89,7 @@ Example of a regular (job) ending:
 
 Example of a special ending:
 ```exoscript
-=== ending_special_templateEnding2 ==============================================
+=== ending_special_templateEnding =======================================
 	This is special template ending. You did it!
 
 	No character endings will be shown afterwards.
