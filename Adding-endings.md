@@ -52,8 +52,8 @@ Endings with IDs starting with "special_" are treated differently by the game en
 
 # Background Images
 If your ending is a job ending, you need to add three background images (one for each in-game gender), but omit gender flags in the `Background` entry of JSON. So if you have `background_ending_template`, you should have the following images in your `Backgrounds` folder:
-- `background_ending_template_m`
 - `background_ending_template_f`
+- `background_ending_template_m`
 - `background_ending_template_nb`
 
 If your ending is a special ending, you only need one background image.
