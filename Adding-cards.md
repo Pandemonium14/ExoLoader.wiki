@@ -141,4 +141,3 @@ The image will be displayed as the card's artwork in the game. Make sure your im
 
 - Make sure your JSON syntax is correct - missing commas or brackets will cause parsing errors
 - Ensure your ability IDs are valid by checking the abilities reference
-- Test cards in-game to make sure they behave as expected
