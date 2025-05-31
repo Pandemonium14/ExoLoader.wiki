@@ -1,6 +1,6 @@
 # Adding Cards
 
-Instructions on how to add custom memory and gear cards.
+Instructions on how to add custom memory and gear cards. Check out [Adding collectibles](../wiki/Adding-collectibles) page for adding custom collectibles.
 
 Cards are added by first adding a folder in the `Exocolonist/CustomContent` folder, assuming you don't have your `ModName` folder already. Inside your `ModName` folder, create a folder called `Cards`. This will contain all your custom cards - each card will have its own .json file and a corresponding .png image file.
 
