@@ -188,15 +188,40 @@ Then, you can add sprites for your character. This is done by creating a `Sprite
 
 How the mod will use the images is entirely determined by their names.
 
-For story sprites, the kind that get shown during events, the naming scheme is as follows: `[characterID][art stage]_[expression].png`. The ID is the one you used in the data file. The art stage is a number from one to three (early teen), with 1 being for years one to three (mid-teen), 2 for years four to six, and 3 for seven to nine (late-teen). Only stages two and three are 'eeded for helio-only characters. The expression can be anything, and you'll be able to use them in stories by using `~set left = [characterID]_[expression]`. **Important**: you MUST include a `normal` expression to act as the default sprite.
+For story sprites, the kind that get shown during events, the naming scheme is as follows: `[characterID][art stage]_[expression].png`. The ID is the one you used in the data file.
+The art stage is a number from one to three:
+* with 1 being for years one to three (early teen)
+* 2 for years four to six (mid-teen)
+* and 3 for seven to nine (late-teen).
+
+Only stages two and three are needed for helio-only characters. The expression can be anything, and you'll be able to use them in stories by using `~set left = [characterID]_[expression]`.
+**Important**: you MUST include a `normal` expression to act as the default sprite.
 
 For portraits, the naming scheme is `portrait_[characterID]_[art stage].png`.
 
+If your character is one the map, you'll need images for their map spot. Overworld map sprites can be either static images or fully animated Spine models. The mod automatically detects which to use based on the files you provide. If you provide a Spine animation folder (with .json, .atlas, and .png), the mod will load and display it as an animated character. If you provide a static PNG image, it will be used as-is (also if animated one ever fails to load, static image would be used as a fallback).
+
 ## Animaged overworld sprites
-[description WIP]
+To add an animated character sprite to the map, create a folder inside the Sprites folder with a name like `[characterID]_model_[art stage]/`.
+Inside this folder, you must include:
+* A `.json` file (Spine skeleton definition)
+* A `.atlas` file (text format)
+* A `.png` file (texture used by the atlas)
+
+All three must be present, or the mod will ignore the folder and fall back to a static image.
+These files come from Spine, a 2D skeletal animation tool. You can find examples [here](https://en.esotericsoftware.com/spine-examples) or contact saerielle on Discord if you have troubles setting this up.
+
+Notes:
+* Make sure the `.atlas` file starts with a blank line and lists the `.png` filename on the second line
+* The `.json` should contain a "default" skin.
+* Following animations:
+  * `idle` (used most of the time)
+  * `look` or `look1` (most characters you use in `Skeleton` from character definition like `tang` have `look`, but double check it because Dys's early-teen one uses `look1` instead)
+  * `look2`
 
 ## Static images
-If your character is one the map, you'll need images for their map spot. They're 280x500 PNG files. The mod currently only supports still images at map spots. The naming scheme is `[CharacterID]_model_[art stage]`.
+If you don't want to use animation, or your animated folder is incomplete or misnamed, the mod falls back to using a static image.
+Place a single `.png` image in the Sprites folder. The naming scheme is `[characterID]_model_[art stage]`. Images should be 280x500 PNG files.
 
 # Adding stories #
 
