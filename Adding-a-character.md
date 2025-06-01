@@ -26,11 +26,23 @@ The data files also contains information the game doesn't completely needs, but 
 * `Likes` and `Dislikes`. Lists of collectible IDs that inform what the character likes and dislikes as gifts. Check out the `ExocolonistCards - Cards.tsv` file to figure out the IDs.
 * An `OnMap` entry (TRUE or FALSE). This is whether or not the character should get added as a map spot in the colony. If FALSE, you don't need any other entry related to the map spots.
 * An `HelioOnly` entry (TRUE or FALSE). If TRUE, the character only appears after the Helio lands, and doesn't need a `StratoMapSpot` or `DestroyedMapSpot` entry.
-* Up to three MapSpot entries, deciding XYZ coordinates of the character's map spot in the colony (y isn't really relevant, it is snapped to the floor automatically). `StratoMapSpot` is for the first part of the game (age 10-14). `DestroyedMapSpot` is for quiet 15, when the colony is destroyed. `HelioMapSpot` is for after the Helio lands.
-* A SpriteSize entry, which decides how tall your character's sprite will be during stories. This will determine how tall they are compared to the rest of the cast. With 20, they'll be about the size of Sym.
+* A `SpriteSize` entry, which decides how tall your character's sprite will be during stories. This will determine how tall they are compared to the rest of the cast. With 20, they'll be about the size of Sym.
 * An `Ages` entry. (Subject to change, will update later)
 * A `Skeleton` entry. (Subject to change too).
 * A `Jobs` entry. This indicates what jobs will increase friendship with your character. Check out the jobs data file to know what the IDs are.
+
+### Positioning
+Currently there are two options on how your characters are positioned on the colony map:
+
+For static position you need to add three MapSpotEntries,  deciding XYZ coordinates of the character's map spot in the colony (y isn't really relevant, it is snapped to the floor automatically):
+* `StratoMapSpot` is for the first part of the game (age 10-14)
+* `DestroyedMapSpot` is for quiet 15, when the colony is destroyed.
+* `HelioMapSpot` is for after the Helio lands
+
+If you want your character to move between seasons, or be absent during specific seasons:
+* `PreHelioMapSpots` as an object with keys `quiet|pollen|dust|wet|glow` and values of XYZ coordinates for each season. If season key is not present, character will not be on the map during that season - useful if you do not want your character to be around Glow, or maybe if they really hate Dust!
+* `PostHelioMapSpots` in the same format as `PreHelioMapSpots` with keys of seasons and values of XYZ coordinates.
+* `DestroyedMapSpot` - same as with static positioning, since this is only during quiet 15, when the colony is destroyed, just values of XYZ coordinates.
 
 Here is Template's data.json. Use it to fill out your character's info. Be careful to keep all brackets, commas and quotation marks!
 
