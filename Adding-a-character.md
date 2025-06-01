@@ -27,11 +27,12 @@ The data files also contains information the game doesn't completely needs, but 
 * An `OnMap` entry (TRUE or FALSE). This is whether or not the character should get added as a map spot in the colony. If FALSE, you don't need any other entry related to the map spots.
 * An `HelioOnly` entry (TRUE or FALSE). If TRUE, the character only appears after the Helio lands, and doesn't need a `StratoMapSpot` or `DestroyedMapSpot` entry.
 * A `SpriteSize` entry, which decides how tall your character's sprite will be during stories. This will determine how tall they are compared to the rest of the cast. With 20, they'll be about the size of Sym.
+* An optional `OverworldScaleByAge` entry containing values that allow you to scale the overworld sprites up or down, the default values for all scales is "4.00", so make this value bigger or smaller if your sprite is too small or too big.
 * An `Ages` entry. (Subject to change, will update later)
 * A `Skeleton` entry. (Subject to change too).
 * A `Jobs` entry. This indicates what jobs will increase friendship with your character. Check out the jobs data file to know what the IDs are.
 
-### Positioning
+### Overworld Positioning
 Currently there are two options on how your characters are positioned on the colony map:
 
 For static position you need to add three MapSpotEntries,  deciding XYZ coordinates of the character's map spot in the colony (y isn't really relevant, it is snapped to the floor automatically):
@@ -44,13 +45,141 @@ If you want your character to move between seasons, or be absent during specific
 * `PostHelioMapSpots` in the same format as `PreHelioMapSpots` with keys of seasons and values of XYZ coordinates.
 * `DestroyedMapSpot` - same as with static positioning, since this is only during quiet 15, when the colony is destroyed, just values of XYZ coordinates.
 
+## Example
 Here is Template's data.json. Use it to fill out your character's info. Be careful to keep all brackets, commas and quotation marks!
-
-[data.json](https://github.com/Pandemonium14/ExoLoader/files/14576403/data.json)
 
 The data file can be named anything, but it must be a .json file, in the character's folder. In our example, it'll be in `CustomContent/TemplateContent/Characters/Template`.
 
 When this is done, launching the game should properly add the character to the characters page, but of course, it won't do anything without also adding content for them, and they won't be visible anywhere, except as an unknown character in the character list. (If OnMap is true, you'll require map sprites to be able to load or start a game, which is covered in the Adding Sprites part)
+
+```json
+{
+	"Data": {
+		"ID": "template",
+		"NAME": "Custom Template",
+		"NICKNAME": "Template",
+		"GENDER": "X",
+		"LOVE": "TRUE",
+		"AGE10": "10",
+		"BIRTHDAY": "glow",
+		"DIALOGUECOLOR": "000000",
+		"DEFAULTBG": "colony",
+		"BASICS": "A character template.",
+		"MORE": "Made to make adding characters easier.",
+		"ENHANCEMENT": "No back pains",
+		"FILLBAR1LEFT": "Unfinished",
+		"FILLBAR1RIGHT": "Perfect",
+		"FILLBAR1CHILD": "0",
+		"FILLBAR1TEEN": "3",
+		"FILLBAR1ADULT": "6",
+		"FILLBAR2LEFT": "Unfinished",
+		"FILLBAR2RIGHT": "Perfect",
+		"FILLBAR2CHILD": "0",
+		"FILLBAR2TEEN": "3",
+		"FILLBAR2ADULT": "6",
+		"FILLBAR3LEFT": "Unfinished",
+		"FILLBAR3RIGHT": "Perfect",
+		"FILLBAR3CHILD": "0",
+		"FILLBAR3TEEN": "3",
+		"FILLBAR3ADULT": "6"
+	},
+	"Likes": [
+		"device",
+		"yellowFlower"
+	],
+	"Dislikes": [
+		"egg",
+		"cake"
+	],
+	"Ages": "TRUE",
+	"OnMap": "TRUE",
+	"HelioOnly": "FALSE",
+	"SpriteSize": "18",
+	"PreHelioMapSpot": [
+		"0.0",
+		"0.5",
+		"-20.0"
+	],
+	"PreHelioMapSpots": {
+		"quiet": [
+			"0.0",
+			"0.5",
+			"-20.0"
+		],
+		"pollen": [
+			"0.0",
+			"0.5",
+			"-18.0"
+		],
+		"dust": [
+			"0.0",
+			"0.5",
+			"-16.0"
+		],
+		"wet": [
+			"0.0",
+			"0.5",
+			"-14.0"
+		],
+		"glow": [
+			"0.0",
+			"0.5",
+			"-12.0"
+		]
+	},
+	"PostHelioMapSpot": [
+		"38.0",
+		"6.9",
+		"3.1415"
+	],
+	"PostHelioMapSpots": {
+		"quiet": [
+			"38.0",
+			"6.9",
+			"3.1415"
+		],
+		"pollen": [
+			"39.0",
+			"6.9",
+			"3.1415"
+		],
+		"dust": [
+			"40.0",
+			"6.9",
+			"3.1415"
+		],
+		"wet": [
+			"41.0",
+			"6.9",
+			"3.1415"
+		],
+		"glow": [
+			"42.0",
+			"6.9",
+			"3.1415"
+		]
+	},
+	"DestroyedMapSpot": [
+		"42.0",
+		"6.9",
+		"3.1415"
+	],
+	"SpriteSizesByAge": [
+		"23",
+		"23",
+		"23"
+	],
+	"OverworldScaleByAge": [
+		"3.0",
+		"4.0",
+		"5.0"
+	],
+	"Skeleton": "tang",
+	"Jobs": [
+		"relaxLounge"
+	]
+}
+```
 
 # Adding Sprites #
 
