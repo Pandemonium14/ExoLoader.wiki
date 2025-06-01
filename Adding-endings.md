@@ -80,6 +80,7 @@ Example of a regular (job) ending:
 
 ```exoscript
 === ending_templateEnding ==============================================
+	~if location == none
 	This is regular template ending. You did it!
 
 	Character endings will be shown after this story!
@@ -90,7 +91,10 @@ Example of a regular (job) ending:
 Example of a special ending:
 ```exoscript
 === ending_special_templateEnding =======================================
+	~if location == none
 	This is special template ending. You did it!
 
 	No character endings will be shown afterwards.
 ```
+
+**Note:** It is important that your custom ending stories have `~if location == none` set in them, otherwise they will play out randomly during the game (like random stories)!
