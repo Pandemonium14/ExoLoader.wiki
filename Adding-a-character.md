@@ -52,6 +52,7 @@ The data file can be named anything, but it must be a .json file, in the charact
 
 When this is done, launching the game should properly add the character to the characters page, but of course, it won't do anything without also adding content for them, and they won't be visible anywhere, except as an unknown character in the character list. (If OnMap is true, you'll require map sprites to be able to load or start a game, which is covered in the Adding Sprites part)
 
+**Note:** this example file contains values for both static and dynamic overworld positioning, you do not need both - if dynamic values are found in the file only they would be used - static values are included in the example for reference.
 ```json
 {
 	"Data": {
@@ -191,6 +192,10 @@ For story sprites, the kind that get shown during events, the naming scheme is a
 
 For portraits, the naming scheme is `portrait_[characterID]_[art stage].png`.
 
+## Animaged overworld sprites
+[description WIP]
+
+## Static images
 If your character is one the map, you'll need images for their map spot. They're 280x500 PNG files. The mod currently only supports still images at map spots. The naming scheme is `[CharacterID]_model_[art stage]`.
 
 # Adding stories #
