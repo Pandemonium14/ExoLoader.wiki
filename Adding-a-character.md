@@ -31,6 +31,9 @@ The data files also contains information the game doesn't completely needs, but 
 * An `Ages` entry. (Subject to change, will update later)
 * A `Skeleton` entry. (Subject to change too).
 * A `Jobs` entry. This indicates what jobs will increase friendship with your character. Check out the jobs data file to know what the IDs are.
+* A `MainMenu` entry that contains information where to display the character on the main menu, if you want to add them there. It has two sub-entries:
+   * `Template` - which character to use as a base template for the positioning in terms of the layer (where `sol` is closest-most and `sym` is furthest most)
+   * `Position` - [x, y] coordinates where the character will be displayed, more on it down below.
 
 ### Overworld Positioning
 Currently there are two options on how your characters are positioned on the colony map:
@@ -178,7 +181,11 @@ When this is done, launching the game should properly add the character to the c
 	"Skeleton": "tang",
 	"Jobs": [
 		"relaxLounge"
-	]
+	],
+	"MainMenu": {
+		"Template": "sym",
+		"Position": ["1.23", "5.35"]
+	}
 }
 ```
 
@@ -222,6 +229,25 @@ Notes:
 ## Static images
 If you don't want to use animation, or your animated folder is incomplete or misnamed, the mod falls back to using a static image.
 Place a single `.png` image in the Sprites folder. The naming scheme is `[characterID]_model_[art stage]`. Images should be 280x500 PNG files.
+
+## Adding character to the main menu
+For this, you would need a file named like `chara_[characterID].png` in your "Sprites" folder. Make sure to size it to how it should appear on the screen.
+
+**Note:** custom character will only appear on the screen if player has earned their lvl 3 card (named `[characterID]3`), same as with base game characters.
+
+Here are reference positions of existing game characters, so you can set up the configuration in `MainMenu.Position`
+* `sol     ["2.08", "-0.01"]`
+* `anemone ["2.75", "1.63"]`
+* `tang    ["8.02", "2.36"]`
+* `marz    ["8.28", "2.96"]`
+* `dys     ["4.29", "3.39"]`
+* `rex     ["-0.92", "1.84"]`
+* `cal     ["5.21", "4.49"]`
+* `tammy   ["5.59", "4.75"]`
+* `nomi    ["-0.38", "2.79"]`
+* `vace    ["0.56", "4.06"]`
+* `sym     ["0.73", "5.15"]`
+
 
 # Adding stories #
 
