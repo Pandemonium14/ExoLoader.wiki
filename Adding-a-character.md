@@ -199,7 +199,7 @@ Only stages two and three are needed for helio-only characters. The expression c
 
 For portraits, the naming scheme is `portrait_[characterID]_[art stage].png`.
 
-If your character is one the map, you'll need images for their map spot. Overworld map sprites can be either static images or fully animated Spine models. The mod automatically detects which to use based on the files you provide. If you provide a Spine animation folder (with .json, .atlas, and .png), the mod will load and display it as an animated character. If you provide a static PNG image, it will be used as-is (also if animated one ever fails to load, static image would be used as a fallback).
+If your character is one the map, you'll need images for their map spot. Overworld map sprites can be either static images or fully animated Spine models (same animation system the game uses for characters). The mod automatically detects which to use based on the files you provide. If you provide a Spine animation folder (with .json, .atlas, and .png), the mod will load and display it as an animated character. If you provide a static PNG image, it will be used as-is (also if animated one ever fails to load, static image would be used as a fallback).
 
 ## Animaged overworld sprites
 To add an animated character sprite to the map, create a folder inside the Sprites folder with a name like `[characterID]_model_[art stage]/`.
