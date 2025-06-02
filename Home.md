@@ -21,3 +21,4 @@ Current features include adding new characters, with their model on the map (or 
 - [Modifying existing story events](../wiki/Story-patches)
 - [Adding backgrounds](../wiki/Adding-backgrounds)
 - [Adding endings](../wiki/Adding-endings)
+- [Adding achievements](../wiki/Adding-achievements)
