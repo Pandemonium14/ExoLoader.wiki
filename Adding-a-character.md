@@ -29,7 +29,8 @@ The data files also contains information the game doesn't completely needs, but 
 * A `SpriteSize` entry, which decides how tall your character's sprite will be during stories. This will determine how tall they are compared to the rest of the cast. With 20, they'll be about the size of Sym.
 * An optional `OverworldScaleByAge` entry containing values that allow you to scale the overworld sprites up or down, the default values for all scales is "4.00", so make this value bigger or smaller if your sprite is too small or too big.
 * An `Ages` entry. (Subject to change, will update later)
-* A `Skeleton` entry. (Subject to change too).
+* A `Skeleton` entry (more on it in the section "Adding sprites" section)
+* An `AnimationFrameRates` entry - a list of 3 numbers that affect frame rate for a frame-by-frame animation of the overworld sprite (one of the options for how your character is displayed in the overworld, more on it in the "Adding sprites" section)
 * A `Jobs` entry. This indicates what jobs will increase friendship with your character. Check out the jobs data file to know what the IDs are.
 * A `MainMenu` entry that contains information where to display the character on the main menu, if you want to add them there. It has two sub-entries:
    * `Template` - which character to use as a base template for the positioning in terms of the layer (where `sol` is closest-most and `sym` is furthest most)
@@ -206,10 +207,13 @@ Only stages two and three are needed for helio-only characters. The expression c
 
 For portraits, the naming scheme is `portrait_[characterID]_[art stage].png`.
 
-If your character is one the map, you'll need images for their map spot. Overworld map sprites can be either static images or fully animated Spine models (same animation system the game uses for characters). The mod automatically detects which to use based on the files you provide. If you provide a Spine animation folder (with .json, .atlas, and .png), the mod will load and display it as an animated character. If you provide a static PNG image, it will be used as-is (also if animated one ever fails to load, static image would be used as a fallback).
+If your character is one the map, you'll need images for their map spot. Overworld map sprites can be either static images, fully animated Spine models (same animation system the game uses for characters) or a frame-by-frame animation created from a series of .png images. The mod automatically detects which to use based on the files you provide. If you provide a Spine animation folder (with .json, .atlas, and .png), the mod will load and display it as an animated character. If you provide a static PNG image, it will be used as-is (also if animated one ever fails to load, static image would be used as a fallback).
 
-## Animaged overworld sprites
-To add an animated character sprite to the map, create a folder inside the Sprites folder with a name like `[characterID]_model_[art stage]/`.
+## Animated overworld sprites (series of .png images)
+To add this type of animated character on the map, create a folder inside the Sprites folder with a name like `[characterID]_model_[art stage]/` and place your images in this folder, it's better if they're numbered so the order import is correct. The default frame rate for this animation is `12`, but you can adjust frame rate for art stage if you include `AnimationFrameRates` attribute in your `.json` file for the character. For example, value `["12", "14", "13"]` means first art stage (early teen) model will be animated with 12, second (mid teen) with 14, third (late teen) with 13.
+
+## Spine-based animaged overworld sprites
+To add a Spine-based animated character sprite to the map, create a folder inside the Sprites folder with a name like `[characterID]_model_[art stage]/`.
 Inside this folder, you must include:
 * A `.json` file (Spine skeleton definition)
 * A `.atlas` file (text format)
