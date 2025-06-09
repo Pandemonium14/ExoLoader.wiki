@@ -56,7 +56,37 @@ Special ending:
 
 ## Modified Existing Ending
 
-Currently modifying existing endings is not supported, but it is a planned feature.
+To modify an existing ending, your file needs only next fields:
+* `ID` with an id of existing ending (like `hunter`)
+* `Modifications` an object containing modifications, where all fields are optional, depending on what you want to change:
+  * `Name` - updated name
+  * `Preamble` - update introductory text
+  * `Location`
+  * `Character`
+  * `RequiredMemories` with keys `Add` and/or `Remove` depending on what you want to change
+  * `RequiredJobs` - `Add` and/or `Remove`
+  * `OtherJobs` -  `Add` and/or `Remove`
+  * `Skills` - `Add` and/or `Remove`
+
+Example
+```json
+{
+	"ID": "hunter",
+	"Modifications": {
+		"Name": "Updated Xeno Hunter",
+		"RequiredJobs": {
+			"Remove": ["hunt"]
+		},
+		"OtherJobs": {
+			"Add": ["newjob", "hunt"],
+			"Remove": ["defensetraining"]
+		},
+		"RequiredMemories": {
+			"Add": ["qualify_hunter"]
+		}
+	}
+}
+```
 
 # Special Endings
 
