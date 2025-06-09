@@ -13,7 +13,7 @@ This is the most important step. The data file contains all the information the 
 * A `GENDER` entry. M for male, F for female, X for non-binary.
 * A `LOVE` entry (TRUE or FALSE). This decides whether or not your character has friendship/love/heart points or not.
 * An `AGE10` entry (number). This is your character's age at the very start of the game, when Sol is 10.
-* A `BIRTHDAY` entry. This should be written like this: `[season]-[number]` with season being `quiet|pollen|dust|wet`. For Glow season you can use value `glow` but it will display "Early Glow" in character info.
+* A `BIRTHDAY` entry. This should be written like this: `[season]-[number]` with season being `quiet|pollen|dust|wet`. For Glow season you can use value `glow` and it will display "Glow season" in character info.
 * A `DIALOGUECOLOR` entry. The hexadecimal value of the color your character's dialogue will have during stories. Color picker [here](https://g.co/kgs/5e8rZRf).
 * A `DEFAULTBG` entry. The ID of the background your character's story take place in. Check out Backgrounds.tsv file to look up the IDs.
 * A `BASICS` entry. This is the beggining of the description, that players will see from the moment they met your character.
