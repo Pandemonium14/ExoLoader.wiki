@@ -22,3 +22,4 @@ Current features include adding new characters, with their model on the map (or 
 - [Adding backgrounds](../wiki/Adding-backgrounds)
 - [Adding endings](../wiki/Adding-endings)
 - [Adding achievements](../wiki/Adding-achievements)
+- [Exoscript additions](../wiki/Exoscript-additions)
