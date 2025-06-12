@@ -23,3 +23,5 @@ Current features include adding new characters, with their model on the map (or 
 - [Adding endings](../wiki/Adding-endings)
 - [Adding achievements](../wiki/Adding-achievements)
 - [Exoscript additions](../wiki/Exoscript-additions)
+- [Exoscript additions](../wiki/Exoscript-additions)
+- [Adding tammyconfidence-esque memories](../wiki/Script-extensions)
