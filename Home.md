@@ -19,6 +19,7 @@ Current features include adding new characters, with their model on the map (or 
 - [Adding jobs](../wiki/Adding-jobs)
 - [Adding stories](../wiki/Adding-stories)
 - [Modifying existing story events](../wiki/Story-patches)
+- [Adding story sprites](../wiki/Adding-story-sprites)
 - [Adding backgrounds](../wiki/Adding-backgrounds)
 - [Adding endings](../wiki/Adding-endings)
 - [Adding achievements](../wiki/Adding-achievements)
