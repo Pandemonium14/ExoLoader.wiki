@@ -1,5 +1,3 @@
-# Adding backgrounds
-
 Backgrounds are the images that appear in the background of story scenes and custom/job endings, as well as illustrations you see during some special events. Adding your own custom backgrounds is as simple as adding a `Backgrounds` folder to your `YourFolder` folder in `CustomContent` (`Exocolonist/CustomContent/YourFolder/Backgrounds`), and placing your background image files in `.png` format in that folder.
 The name cannot contain spaces or special characters. You can show your custom background in the story scene the same way you would with a vanilla background:
 
