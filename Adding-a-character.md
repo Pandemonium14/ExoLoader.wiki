@@ -21,6 +21,8 @@ This is the most important step. The data file contains all the information the 
 * An `ENHANCEMENT` entry. How your character's augment is called.
 * A collection of `FILLBAR` entries. This is the various "stats" your character will have on their page. The text is the name of each end of those slider bars, and the numbers are how far left or right is (0-10 is left-right).
 
+### Optional data
+
 The data files also contains information the game doesn't completely needs, but that the mod uses for its other features.
 
 * `Likes` and `Dislikes`. Lists of collectible IDs that inform what the character likes and dislikes as gifts. Check out the `ExocolonistCards - Cards.tsv` file to figure out the IDs.
@@ -48,6 +50,17 @@ If you want your character to move between seasons, or be absent during specific
 * `PreHelioMapSpots` as an object with keys `quiet|pollen|dust|wet|glow` and values of XYZ coordinates for each season. If season key is not present, character will not be on the map during that season - useful if you do not want your character to be around Glow, or maybe if they really hate Dust!
 * `PostHelioMapSpots` in the same format as `PreHelioMapSpots` with keys of seasons and values of XYZ coordinates.
 * `DestroyedMapSpot` - same as with static positioning, since this is only during quiet 15, when the colony is destroyed, just values of XYZ coordinates.
+
+### Modifyable data
+
+Some of the entries about the character can be optionally changed based on in game date and/or memory flags. For example, if character's pronouns change with age, or if some other transformation took place in the story.
+
+Entries that can be modified in such way are some of the data displayed in the character's panel (`NAME`, `NICKNAME`, `BASICS`, `MORE`, `ENHANCEMENT` and instead of gender we have `PRONOUNS` that serves the same function but lets you set custom pronouns) and some things that affect presentation of the character during the stories (`DIALOGUECOLOR`, `DEFAULTBG`).
+
+For this, your character's data.json file should have a `DataOverride` entry that's an array of different modifications and their conditions.
+
+In the example of Template character below you'll see that during dust of Sol's year 15, Template goes through different pronoun sets settling on `mirror` (pronouns that are displayed for `mirror` are the same as PC/Sol has set), as well as when player unlocks memory `template_gardener` (`~set template_gardener=true` during a story in Exoscript) the information about Template would be updated to reflect that Sol now knows Template's secret.
+
 
 ## Example
 Here is Template's data.json. Use it to fill out your character's info. Be careful to keep all brackets, commas and quotation marks!
@@ -88,6 +101,60 @@ When this is done, launching the game should properly add the character to the c
 		"FILLBAR3TEEN": "3",
 		"FILLBAR3ADULT": "6"
 	},
+	"DataOverride": [
+		{
+			"Field": "NAME",
+			"Value": "Gardener Template",
+			"RequiredMemories": ["template_gardener"]
+		},
+		{
+			"Field": "NICKNAME",
+			"Value": "Temp",
+			"RequiredMemories": ["template_gardener"]
+		},
+		{
+			"Field": "BASICS",
+			"Value": "A gardener who infiltrated the colony to learn more about humans.",
+			"RequiredMemories": ["template_gardener"]
+		},
+		{
+			"Field": "MORE",
+			"Value": "Fascinated by humans, but worried about their impact on the environment.",
+			"RequiredMemories": ["template_gardener"]
+		},
+		{
+			"Field": "PRONOUNS",
+			"Value": "None/them",
+			"StartDate": "15-dust-1",
+			"RequiredMemories": ["!template_gardener"]
+		},
+		{
+			"Field": "PRONOUNS",
+			"Value": "None",
+			"StartDate": "15-dust-2",
+			"RequiredMemories": ["!template_gardener"]
+		},
+		{
+			"Field": "PRONOUNS",
+			"Value": "Mirror",
+			"StartDate": "15-dust-3"
+		},
+		{
+			"Field": "DIALOGUECOLOR",
+			"Value": "00FF00",
+			"RequiredMemories": ["template_gardener"]
+		},
+		{
+			"Field": "ENHANCEMENT",
+			"Value": "AI construct",
+			"RequiredMemories": ["template_gardener"]
+		},
+		{
+			"Field": "DEFAULTBG",
+			"Value": "cave_array",
+			"RequiredMemories": ["template_gardener"]
+		}
+	],
 	"Likes": [
 		"device",
 		"yellowFlower"
