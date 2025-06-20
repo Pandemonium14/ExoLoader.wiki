@@ -8,6 +8,7 @@ Features:
 * Get Random Number
 * Get Random Item
 * Correct Choice Button Icons (Cards + Flirt)
+* Mod-compatibility Helpers
 
 ## Custom Relationship Status Display
 Custom memory flags that add on to what's shown in the Relationship field on character cards. Fully compatible with custom characters.
@@ -175,3 +176,51 @@ Example:
 
         [=var_random_item] is elderberry!
 ```
+
+
+
+## Mod-compatibility Helpers
+These are a series of custom story calls that lets you add compatibility between your new stories and things that are added by other mods. This includes content from any mod that uses ExoLoader as well as ExtraColonist content.
+
+For example, in your story you may add a reference to another character that's added by another mod if that character exists in user's current mod setup, but skip the reference if the character does not exist.
+
+Story calls:
+- `call_charaExists(charaID)` for checking characters
+- `call_storyExists(storyID)` for checking stories
+- `call_bgExists(backgroundID)` for backgrounds
+- `call_spriteExists(spriteID)` for sprites
+- `call_cardExists(cardID)` for cards
+- `call_collectibleexists(collectibleID)` for collectible cards
+- `call_gearExists(cardID)` for gear cards
+- `call_thingsExist(assortment of different items)` - for bulk checking at once, where each id should be prefixed with a type as `chara_`, `story_`, `card_`, `bg_`, `sprite_`, `collectible_` or `gear_` and items are separated by a `;` symbol.
+
+Example:
+```exoscript
+    Does Template exist? [=call_charaExists(template)]
+    Does Genesis exist? [=call_charaExists(gene)]
+
+    Does testPStory story exist? [=call_storyExists(testPStory)]
+    Does geneRepeat story exist? [=call_storyExists(geneRepeat)]
+
+    Does background glow exist? [=call_bgExists(glow)]
+    Does background orange glow exist? [=call_bgExists(orange_glow)]
+    Does background art classroom exist? [=call_bgExists(art_classroom)]
+
+    Does sprite template sad exist? [=call_spriteExists(template_sad)]
+    Does sprite template3 sad exist? [=call_spriteExists(template3_sad)]
+    Does sprite cutebot exist? [=call_spriteExists(cutebot)]
+    Does sprite gene surprised exist? [=call_spriteExists(gene_surprised)]
+    Does sprite gene1 surprised exist? [=call_spriteExists(gene1_surprised)]
+
+    Does card template1 exist? [=call_cardExists(template1)]
+    Does card abacus exist? [=call_cardExists(abacus)]
+
+    Does collectible templatecollectible exist? [=call_collectibleExists(templatecollectible)]
+    Does collectible puffkin nuggets exist? [=call_collectibleExists(puffkin_nuggets)]
+
+    Does gear spacemedallion exist? [=call_gearExists(spacemedallion)]
+    Does gear stethoscope exist? [=call_gearExists(stethoscope)]
+
+    Do base game things exist? [=call_thingsExist(chara_dys; story_dysRepeat; bg_glow; sprite_anne; card_social0; collectible_wood; gear_emojiproji)]
+    Do ExoLoader things exist? [=call_thingsExist(chara_template; story_testPStory; bg_orange_glow; sprite_template_sad; card_template1; collectible_templatecollectible; gear_spacemedallion)]
+    Do ExtraLoader things exist? [=call_thingsExist(chara_gene; story_geneRepeat; bg_art_classroom; sprite_gene_surprised; card_abacus; collectible_puffkin_nuggets; gear_stethoscope)]```
