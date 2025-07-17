@@ -12,6 +12,8 @@ The header declares the type of patch it is, the event it's looking to patch, an
 
 The body should be located just under the header, is opened by a line containing only a `{`, and closed by a line containing only a `}`. It contains the lines that will be written into the story file when patching.
 
+If your location key includes any `|` symbols in it, make sure to escape them by adding `\` symbol before. For example, if line is like `[else if mem_work_lookoutDuty >= 5 || mem_work_guardDuty >= 5]` then it'll be `[else if mem_work_lookoutDuty >= 5 \|\| mem_work_guardDuty >= 5]`.
+
 # Insert patches #
 Insert patches insert lines just before the specified line. It doesn't modify any existing line.
 
