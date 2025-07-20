@@ -28,6 +28,6 @@ Current features include adding new characters, with their model on the map (or 
 
 # Debugging
 There are 3 main ways of how you can debug your custom content:
-* Check `BepInEx\LogOutput.log` file
+* Some of the most severe errors that occur while loading you content can be seen in the error overlay that can be enabled in game's settings under "ExoLoader" category (need to restart the game for it to appear after enabling)
+* Check `BepInEx\LogOutput.log` file for any warnings/errors
 * Check `Player.log` file in `%localappdata%low\Northway Games\Exocolonist`
-* Some more severe errors that occur while loading you content can be seen in the error overlay that can be enabled in game's settings under "ExoLoader" category (need to restart the game for it to appear after enabling)
