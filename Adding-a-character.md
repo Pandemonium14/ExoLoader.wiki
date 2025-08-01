@@ -51,7 +51,7 @@ If you want your character to move between seasons, or be absent during specific
 * `PostHelioMapSpots` in the same format as `PreHelioMapSpots` with keys of seasons and values of XYZ coordinates.
 * `DestroyedMapSpot` - same as with static positioning, since this is only during quiet 15, when the colony is destroyed, just values of XYZ coordinates.
 
-### Modifyable data
+### Modifiable data
 
 Some of the entries about the character can be optionally changed based on in game date and/or memory flags. For example, if character's pronouns change with age, or if some other transformation took place in the story.
 
