@@ -30,8 +30,8 @@ The data files also contains information the game doesn't completely needs, but 
 * An `HelioOnly` entry (TRUE or FALSE). If TRUE, the character only appears after the Helio lands, and doesn't need a `StratoMapSpot` or `DestroyedMapSpot` entry.
 * A `SpriteSize` entry, which decides how tall your character's sprite will be during stories. This will determine how tall they are compared to the rest of the cast. With 20, they'll be about the size of Sym.
 * An optional `OverworldScaleByAge` entry containing values that allow you to scale the overworld sprites up or down, the default values for all scales is "4.00", so make this value bigger or smaller if your sprite is too small or too big.
-* An `Ages` entry. (Subject to change, will update later)
-* A `Skeleton` entry (more on it in the section "Adding sprites" section)
+* An `Ages` entry. Set to "TRUE" if the character has multiple art stages (aging), or "FALSE" if the character has only one art stage. When set to FALSE, sprite file names don't need age number suffixes.
+* A `Skeleton` entry - used as a "base" for placing your character on map. Can be either a single string value or an array. (tang or dys are good values, add sym if you want your character to hang out in expedition zones Sym-style)
 * An `AnimationFrameRates` entry - a list of 3 numbers that affect frame rate for a frame-by-frame animation of the overworld sprite (one of the options for how your character is displayed in the overworld, more on it in the "Adding sprites" section)
 * A `Jobs` entry. This indicates what jobs will increase friendship with your character. Check out the jobs data file to know what the IDs are.
 * A `MainMenu` entry that contains information where to display the character on the main menu, if you want to add them there. It has two sub-entries:
@@ -51,16 +51,25 @@ If you want your character to move between seasons, or be absent during specific
 * `PostHelioMapSpots` in the same format as `PreHelioMapSpots` with keys of seasons and values of XYZ coordinates.
 * `DestroyedMapSpot` - same as with static positioning, since this is only during quiet 15, when the colony is destroyed, just values of XYZ coordinates.
 
+Positioning on expedition maps Sym-style (if you just want your character to be on expedition map story indicator - you only need to set `~set sprite=charaId` in the story):
+* `NearbyStratoMapSpots`: Same format as for other seasonal positions, places character on Nearby expedition zone pre-Helio landing
+* `NearbyHelioMapSpots`: Same as above, but for post-Helio Nearby expedition zone
+* `PlainsMapSpots`: Same as above, for Plains expedition zone
+* `ValleyMapSpots`: Same as above, for Valley expedition zone
+* `RidgeMapSpots`: Same as above, for Ridges expedition zone
+
 ### Modifiable data
 
 Some of the entries about the character can be optionally changed based on in game date and/or memory flags. For example, if character's pronouns change with age, or if some other transformation took place in the story.
 
-Entries that can be modified in such way are some of the data displayed in the character's panel (`NAME`, `NICKNAME`, `BASICS`, `MORE`, `ENHANCEMENT` and instead of gender we have `PRONOUNS` that serves the same function but lets you set custom pronouns) and some things that affect presentation of the character during the stories (`DIALOGUECOLOR`, `DEFAULTBG`).
+Entries that can be modified in such way are some of the data displayed in the character's panel (`NAME`, `NICKNAME`, `BASICS`, `MORE`, `ENHANCEMENT` and instead of gender we have `PRONOUNS` that serves the same function but lets you set custom pronouns) and some things that affect presentation of the character during the stories (`DIALOGUECOLOR`, `DEFAULTBG`). Also supports FILLBAR1, FILLBAR2, FILLBAR3 - overrides for values that are used for fillbar value - can be overridden with plain values or memory flags (e.g., "Value": "templateVisited" for using `mem_templateVisited` integer value). Works the same way as other memory-dependent base-game overrides like Tammy's confidence.
 
 For this, your character's data.json file should have a `DataOverride` entry that's an array of different modifications and their conditions.
 
 In the example of Template character below you'll see that during dust of Sol's year 15, Template goes through different pronoun sets settling on `mirror` (pronouns that are displayed for `mirror` are the same as PC/Sol has set), as well as when player unlocks memory `template_gardener` (`~set template_gardener=true` during a story in Exoscript) the information about Template would be updated to reflect that Sol now knows Template's secret.
 
+### Custom Aging and Custom Art Stages
+Custom character that's aging can have up to 9 art stages (starting from 1 all the way to 9), and in similar fashion how data modifications can be defined, you can define if you character's aging pattern does not follow the base game's logic (if character ages earlier or later than the base cast, if some event can happen that changes how your character looks, etc.). The structure is `{"Stage": "X", "StartDate": "XX-season-X", "RequiredMemories": ["memory_flag"]}`. Check out Sample from the Demo mod for one example how it can be used.
 
 ## Example
 Here is Template's data.json. Use it to fill out your character's info. Be careful to keep all brackets, commas and quotation marks!
@@ -300,6 +309,9 @@ Notes:
 ## Static images
 If you don't want to use animation, or your animated folder is incomplete or misnamed, the mod falls back to using a static image.
 Place a single `.png` image in the Sprites folder. The naming scheme is `[characterID]_model_[art stage]`. Images should be 280x500 PNG files.
+
+## Sizing
+`SpriteSizesByAge` and `OverworldScaleByAge`: Arrays should contain the same number of entries as there are art stages for the character. Characters can have a maximum of 9 art stages (numbered 1-9)
 
 ## Adding character to the main menu
 For this, you would need a file named like `chara_[characterID].png` in your "Sprites" folder. Make sure to size it to how it should appear on the screen.
