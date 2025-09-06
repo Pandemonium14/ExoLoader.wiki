@@ -25,6 +25,7 @@ Current features include adding new characters, with their model on the map (or 
 - [Adding achievements](../wiki/Adding-achievements)
 - [Exoscript additions](../wiki/Exoscript-additions)
 - [Adding tammyconfidence-esque memories](../wiki/Script-extensions-(tammyconfidence‐esque-memories))
+- [Mod data and credits](../wiki/Mod-data-and-credits)
 
 # Debugging
 There are 3 main ways of how you can debug your custom content:
