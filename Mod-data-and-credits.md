@@ -1,5 +1,7 @@
 From version 1.7.1 ExoLoader supports turning off content mods from the game settings (previously the only way to remove a mod was to delete the folder), as well as optinally inserting information/credits related to the content mod into game's intro and to the credits screen.
 
+This is optional and mods will work without this configuration!
+
 To do this, you need to create a `data.json` file in your custom folder (`/CustomContent/ModName/data.json`) with next fields:
 - `name` display name of your mod, does not have to be the same as the ModName folder
 - `description` currently displayed in the tooltip in the settings menu where one can turn the mod on/off
