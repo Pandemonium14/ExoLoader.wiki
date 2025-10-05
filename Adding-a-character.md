@@ -9,7 +9,7 @@ Let's pretend we're making a character named Template. To get started, I create 
 This is the most important step. The data file contains all the information the game needs to know in order to add the character to the list. It contains:
 * An `ID` entry. This will be used in the backend and in the story files to refer to your character. It cannot contain special characters. **Note:** if an id starts with another character's id (for example, calimero and cal), it will cause problems. Be careful to not start your id with a vanilla character's id, and avoid making it to short (`template` is a better choice than `temp` because `temp` would make reasonable ids like `temporal` not work if loaded at the same time)
 * A `NAME` entry. This is your character's complete name, e.g. Marzipan, Nomination, Recalcitrance.
-* A `NICKNAME` entry. This is by what your character's is usually refered by, e.g. Marz, Nomi-Nomi, Cal.
+* A `NICKNAME` entry. This is by what your character's is usually refered by, e.g. Marz, Nomi-Nomi, Cal. (if you want your character to have Anemone-like nickname that's set via a memory flag, add `NICKNAME_MEMORY` entry right below that has memory flag that should be used for it. For example, if character's nickname is in the `mem_charaNick` flag - then the value would be `charaNick`).
 * A `GENDER` entry. M for male, F for female, X for non-binary.
 * A `LOVE` entry (TRUE or FALSE). This decides whether or not your character has friendship/love/heart points or not.
 * An `AGE10` entry (number). This is your character's age at the very start of the game, when Sol is 10.
@@ -26,8 +26,10 @@ This is the most important step. The data file contains all the information the 
 The data files also contains information the game doesn't completely needs, but that the mod uses for its other features.
 
 * `Likes` and `Dislikes`. Lists of collectible IDs that inform what the character likes and dislikes as gifts. Check out the `ExocolonistCards - Cards.tsv` file to figure out the IDs.
+* `SecretAdmirerType` - optional value that sets if your character can become a secret admirer when it's calculated. By default, character can become a secret admirer if they are befriendable and not dating anyone at the moment of the event. If this setting is set to `poly` - your character can be dating someone and still become a secret admirer. If this setting is set to `never` they'll never become a secret admirer (like Sym).
 * An `OnMap` entry (TRUE or FALSE). This is whether or not the character should get added as a map spot in the colony. If FALSE, you don't need any other entry related to the map spots.
-* An `HelioOnly` entry (TRUE or FALSE). If TRUE, the character only appears after the Helio lands, and doesn't need a `StratoMapSpot` or `DestroyedMapSpot` entry.
+* A `HelioOnly` entry (TRUE or FALSE). If TRUE, the character only appears after the Helio lands, and doesn't need a `StratoMapSpot` or `DestroyedMapSpot` entry.
+* `DefaultOnMap` entry (TRUE or FALSE). IF TRUE, character follows the behaviour outlined by above two settings, if FALSE - character will follow default game behaviour and only appear on the map once `mem_map_characterID` memory flag is set to true in exoscript (check out how it's done for Nomi, Rex and Vace in the game). This flag exists for more complicated behaviour that's not covered by above two settings.
 * A `SpriteSize` entry, which decides how tall your character's sprite will be during stories. This will determine how tall they are compared to the rest of the cast. With 20, they'll be about the size of Sym.
 * An optional `OverworldScaleByAge` entry containing values that allow you to scale the overworld sprites up or down, the default values for all scales is "4.00", so make this value bigger or smaller if your sprite is too small or too big.
 * An `Ages` entry. Set to "TRUE" if the character has multiple art stages (aging), or "FALSE" if the character has only one art stage. When set to FALSE, sprite file names don't need age number suffixes.
