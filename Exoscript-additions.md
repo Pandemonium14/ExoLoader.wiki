@@ -178,6 +178,10 @@ Example:
 ```
 
 
+## Check how many people Sol is dating
+A simple `call_datingCount()` will return how many relationships Sol currently has, mostly useful when making a romance content, while keeping mod compatibility in mind.
+
+
 
 ## Mod-compatibility Helpers
 These are a series of custom story calls that lets you add compatibility between your new stories and things that are added by other mods. This includes content from any mod that uses ExoLoader as well as ExtraColonist content.
