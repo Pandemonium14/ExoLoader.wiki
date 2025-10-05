@@ -75,6 +75,35 @@ You know, what you said there would have made me sad. But someone patched that o
 This replaces all the lines between the first time Nomi is set to sad and the first line after that has `>continue`.
 Here the `>continue` is put back by the patch, it's just used as a marker to know when to end it.
 
+# Ignore patches #
+This type of patches exists for cases when two or more mods are applying `@replace` patches to the same place in the story. In the usual scenario that means that only one of the patches would be applied and all the other ones will fail and produce an error.
+
+As a mod-compatibility work around, one of the mods can add an `@ignore` patch and take responsibility to merge the two modded patches together with a condition based on existance of another mod - this can be done via simple `mem_met_otherModCharaId` check or utilizing any of the [Mod-compatibility Helpers](https://github.com/Pandemonium14/ExoLoader/wiki/Exoscript-additions#mod-compatibility-helpers).
+
+Syntax: `@ignore|ModID|EventID|Key|Key2|KeyIndex|KeyIndex2` -  where ModID is custom content folder name of the mod that has a patch you want to be ignored
+
+NOTE: Please do not add `@ignore` patches to your mod simply because you disagree with something that other mod does - if someone chose to install a mod it's for them to decide :) Only use this type of patches to provide mod-compatibility. If you are unsure how to create mod-compatible exoscript, feel free to reach out to people in ECC Discord for help.
+
+Example of a mod-compatibility where conflict is with Gestalt mod
+```
+@ignore|Spellbound|allNomiStory|The comments are filled with Vace and his cronies, just absolutely roasting the living heck out of Nomi.||0|0
+
+@replace|allNomiStory|The comments are filled with Vace and his cronies, just absolutely roasting the living heck out of Nomi.||0|0
+{
+        [if mem_met_spellgest]
+            The comments are mostly dominated by Vace and Gest, just absolutely roasting the living heck out of Nomi.
+        [else]
+            The comments are filled with Vace and his cronies, just absolutely roasting the living heck out of Nomi.
+        [end]
+
+        [if mem_mymod_something_happened]
+            Sure, it was a pretty bad story, but they really go _all in_ on it. That's not a way to treat someone!
+        [else]
+            Sure, it was a pretty bad story, but they really go _all in_ on it. You feel your stomach drop in second-hand embarrassment for Nomi.
+        [end]
+}
+```
+
 # Debugging tidbits #
 It can be annoying to debug stories that get patched, since you're not immediately seeing the end result. Here are a few tips:
 
