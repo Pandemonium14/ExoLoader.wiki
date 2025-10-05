@@ -57,6 +57,7 @@ For a complete list of available abilities, check the abilities reference file `
 * `ArtistName` entry. Credit for the card's artwork.
 * `ArtistSocialAt` entry. Social media handle for the artist.
 * `ArtistSocialLink` entry. Link to the artist's social media or other page.
+* `HasGem` entry - for rare cases when you want your card to have 3 abilities + gem on top, you can have `"HasGem": "TRUE"` in your cards file to do so. Generally it's recommended to have gem as an ability record to follow base game's balance.
 
 ## Examples
 
