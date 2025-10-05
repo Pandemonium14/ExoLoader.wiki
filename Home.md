@@ -16,6 +16,7 @@ Current features include adding new characters, with their model on the map (or 
 - [Adding a character](../wiki/Adding-a-character)
 - [Adding cards](../wiki/Adding-cards)
 - [Adding collectibles](../wiki/Adding-collectibles)
+- [Adding pets](../wiki/Adding-pets)
 - [Adding jobs](../wiki/Adding-jobs)
 - [Adding stories](../wiki/Adding-stories)
 - [Modifying existing story events](../wiki/Story-patches)
